@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurante Sabor & Tradición</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <div class="logo">Sabor & Tradición</div>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#inicio" onclick="closeMenu()">Inicio</a></li>
+          <li><a href="#nosotros" onclick="closeMenu()">Nosotros</a></li>
+          <li><a href="#menu" onclick="closeMenu()">Menú</a></li>
+          <li><a href="#galeria" onclick="closeMenu()">Galería</a></li>
+          <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+      <div class="hero-content">
+        <h1>Experiencia Gastronómica Auténtica</h1>
+        <p>Sabores que cuentan historias, momentos que crean recuerdos</p>
+        <div class="cta-buttons">
+          <a href="#menu" class="btn btn-primary">Ver Menú</a>
+          <a href="#contacto" class="btn btn-secondary">Contáctanos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros">
+      <h2 class="section-title">Nuestra Historia</h2>
+      <p class="section-subtitle">Pasión por la cocina desde 1995</p>
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            En <strong>Sabor & Tradición</strong>, creemos que la comida es más
+            que nutrición: es una experiencia que une a las personas, despierta
+            emociones y crea memorias inolvidables.
+          </p>
+          <p>
+            Desde nuestros inicios, nos hemos dedicado a ofrecer platos
+            preparados con los ingredientes más frescos y de la más alta
+            calidad, respetando las recetas tradicionales mientras innovamos con
+            toques contemporáneos.
+          </p>
+          <p>
+            Nuestro equipo de chefs apasionados trabaja cada día para sorprender
+            tu paladar y hacer de cada visita una experiencia única. Te
+            invitamos a ser parte de nuestra familia y disfrutar de la auténtica
+            cocina casera en un ambiente cálido y acogedor.
+          </p>
+        </div>
+        <div class="about-image"></div>
+      </div>
+    </section>
+
+    <!-- Menú -->
+    <section id="menu">
+      <h2 class="section-title">Nuestro Menú</h2>
+      <p class="section-subtitle">Platillos preparados con amor y dedicación</p>
+
+      <div class="menu-filters">
+        <button class="filter-btn active" onclick="filterMenu('todos')">
+          Todos
+        </button>
+        <button class="filter-btn" onclick="filterMenu('entradas')">
+          Entradas
+        </button>
+        <button class="filter-btn" onclick="filterMenu('platos')">
+          Platos Fuertes
+        </button>
+        <button class="filter-btn" onclick="filterMenu('postres')">
+          Postres
+        </button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Entradas -->
+        <div class="menu-item" data-category="entradas">
+          <div
+            class="menu-item-image"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1541014741259-de529411b96a?w=600');
+            "
+          ></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3>Ensalada César</h3>
+              <span class="menu-item-price">$12</span>
+            </div>
+            <p>
+              Lechuga romana fresca, crutones artesanales, queso parmesano y
+              nuestro aderezo César especial
+            </p>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="entradas">
+          <div
+            class="menu-item-image"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600');
+            "
+          ></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3>Bruschetta</h3>
+              <span class="menu-item-price">$10</span>
+            </div>
+            <p>
+              Pan tostado con tomates frescos, albahaca, ajo y aceite de oliva
+              extra virgen
+            </p>
+          </div>
+        </div>
+
+        <!-- Platos Fuertes -->
+        <div class="menu-item" data-category="platos">
+          <div
+            class="menu-item-image"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600');
+            "
+          ></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3>Salmón a la Parrilla</h3>
+              <span class="menu-item-price">$28</span>
+            </div>
+            <p>Salmón fresco con vegetales asados y salsa de limón y eneldo</p>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="platos">
+          <div
+            class="menu-item-image"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600');
+            "
+          ></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3>Pasta Carbonara</h3>
+              <span class="menu-item-price">$22</span>
+            </div>
+            <p>
+              Fettuccine con salsa cremosa de huevo, queso pecorino y panceta
+              crujiente
+            </p>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="platos">
+          <div
+            class="menu-item-image"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1558030006-450675393462?w=600');
+            "
+          ></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3>Filete de Res</h3>
+              <span class="menu-item-price">$35</span>
+            </div>
+            <p>
+              Filete premium a la parrilla, papas gratinadas y reducción de vino
+              tinto
+            </p>
+          </div>
+        </div>
+
+        <!-- Postres -->
+        <div class="menu-item" data-category="postres">
+          <div
+            class="menu-item-image"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600');
+            "
+          ></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3>Tiramisú Casero</h3>
+              <span class="menu-item-price">$9</span>
+            </div>
+            <p>Clásico postre italiano con café expresso, mascarpone y cacao</p>
+          </div>
+        </div>
+
+        <div class="menu-item" data-category="postres">
+          <div
+            class="menu-item-image"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600');
+            "
+          ></div>
+          <div class="menu-item-content">
+            <div class="menu-item-header">
+              <h3>Tarta de Chocolate</h3>
+              <span class="menu-item-price">$8</span>
+            </div>
+            <p>Deliciosa tarta de chocolate belga con helado de vainilla</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria">
+      <h2 class="section-title">Galería</h2>
+      <p class="section-subtitle">Un vistazo a nuestra cocina y ambiente</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600"
+            alt="Plato"
+          />
+          <div class="gallery-overlay"><span>🍽️</span></div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600"
+            alt="Comida"
+          />
+          <div class="gallery-overlay"><span>👨‍🍳</span></div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600"
+            alt="Ambiente"
+          />
+          <div class="gallery-overlay"><span>✨</span></div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"
+            alt="Pizza"
+          />
+          <div class="gallery-overlay"><span>🍕</span></div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600"
+            alt="Ensalada"
+          />
+          <div class="gallery-overlay"><span>🥗</span></div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?w=600"
+            alt="Cocteles"
+          />
+          <div class="gallery-overlay"><span>🍹</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+      <h2 class="section-title" style="color: #f4a261">Contáctanos</h2>
+      <p class="section-subtitle" style="color: #ddd">
+        Estamos aquí para servirte
+      </p>
+
+      <div class="contact-content">
+        <div class="contact-info">
+          <h3>Información de Contacto</h3>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>Dirección</strong><br />
+              Calle Principal 123, Centro Histórico<br />
+              Cartagena De Indias
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <strong>Teléfono</strong><br />
+              +1 (555) 123-4567
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <strong>Horario</strong><br />
+              Lunes - Viernes: 12:00 - 23:00<br />
+              Sábado - Domingo: 11:00 - 00:00
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <strong>Email</strong><br />
+              info@sabortradicion.com
+            </div>
+          </div>
+
+          <h3 style="margin-top: 2rem">Síguenos</h3>
+          <div class="social-links">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="TikTok">♪</a>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Reserva tu Mesa</h3>
+          <form id="reservationForm">
+            <div class="form-group">
+              <label for="name">Nombre Completo *</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Teléfono *</label>
+              <input type="tel" id="phone" name="phone" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Fecha *</label>
+                <input type="date" id="date" name="date" required />
+              </div>
+
+              <div class="form-group">
+                <label for="time">Hora *</label>
+                <input type="time" id="time" name="time" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="guests">Número de Personas *</label>
+              <select id="guests" name="guests" required>
+                <option value="">Selecciona...</option>
+                <option value="1">1 persona</option>
+                <option value="2">2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+                <option value="5">5 personas</option>
+                <option value="6">6 personas</option>
+                <option value="7+">7 o más personas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mensaje o Solicitudes Especiales</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Alergias, ocasión especial, etc."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%; margin-top: 1rem"
+            >
+              Enviar Reserva
+            </button>
+          </form>
+
+          <div id="formMessage" class="form-message"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        &copy; 2025 Restaurante Sabor & Tradición. Todos los derechos
+        reservados.
+      </p>
+      <p style="margin-top: 0.5rem; font-size: 0.9rem">
+        Hecho con amor y mucha pasión culinaria
+      </p>
+    </footer>
+
+    <script src="index.js"></script>
+  </body>
+</html>
